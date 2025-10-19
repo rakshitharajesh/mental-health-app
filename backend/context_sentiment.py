@@ -74,6 +74,8 @@ class ContextSentiment:
 
             df_history['source'] = 'browser_history'
             df_journal['source'] = 'journal_entries'
+            entries = df_journal['entry']
+            print(entries)
             combined_df = pd.concat([df_history, df_journal], ignore_index=True)
 
             summary = round(combined_df['sentiment_label'].value_counts(normalize=True), 3).to_dict()
@@ -83,17 +85,17 @@ class ContextSentiment:
             return {
                 "summary": summary,
                 "average_confidence": avg_confidence,
-                "data": combined_df.to_dict(orient='records'),
+                "entries": entries,
             }
 
         except Exception as e:
             logger.error(f"Error during combined sentiment analysis: {e}")
-            return {"summary": {}, "data": [], "error": str(e)}
+            return {"summary": {}, "entries": [], "error": str(e)}
 
 '''if __name__ == "__main__":
     context = ContextSentiment()
-    results = context.get_combined_sentiment(date='2025-10-18')
+    results = context.get_combined_sentiment(date='2025-10-19')
     print("Summary: ", results['summary'])
     print("Average Confidence:", results['average_confidence'])
-    print("Data: ", results['data'])
+    print("Data: ", results['entries'])
     results = context.get_visualization(date='2025-10-18')'''

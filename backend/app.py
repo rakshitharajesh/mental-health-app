@@ -141,9 +141,10 @@ def chat():
 @app.route("/sentiment-summary", methods=["GET"])
 def get_sentiment_summary():
     try:
+        from datetime import date
         from context_sentiment import ContextSentiment
         sentiment = ContextSentiment()
-        wordcloud_path = sentiment.get_visualization(date="2025-10-18")
+        wordcloud_path = sentiment.get_visualization(date=date.today().strftime("%Y-%m-%d"))
         wordcloud_url = f"http://127.0.0.1:5001/static/{os.path.basename(wordcloud_path)}" if wordcloud_path else ""
         return wordcloud_url
     except Exception as e:

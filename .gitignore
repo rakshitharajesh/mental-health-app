@@ -35,4 +35,5 @@ backend/browser-history-analyzer/*
 !backend/browser-history-analyzer/list_history.py
 !backend/browser-history-analyzer/configuration.config
 
-
+# journal entries
+journal-entries/
